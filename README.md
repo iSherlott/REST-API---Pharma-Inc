@@ -4,7 +4,7 @@ Exercício de backend criado em 2021 para praticar uma API REST com persistênci
 
 - **Histórico:** primeiro commit em 28/08/2021. Versão original de 2021, preservada para consulta.
 - **Dependências:** Express 4, body-parser 1, Axios 0.21, jsonwebtoken 8, node-schedule 2 e sqlite3 5. As versões resolvidas estão no `package-lock.json`.
-- **Banco de exemplo:** `db/database.db`, mantido sem alteração. Utilize uma cópia local para experimentos com escritas.
+- **Banco local versionado:** `db/database.db`, mantido sem alteração. Utilize uma cópia local para experimentos com escritas.
 - **Licença:** a declaração ISC do `package.json` foi preservada.
 
 ## Executar localmente

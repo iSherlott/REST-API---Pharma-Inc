@@ -1,108 +1,30 @@
-# Back-end Challenge 🏅 2021
+# Desafio de backend: API REST de usuários
 
-## Introdução
+Exercício de backend criado em 2021 para praticar uma API REST com persistência local, autenticação e tarefas agendadas. O projeto demonstra como organizar rotas, controladores, persistência e uma rotina de atualização de dados em Node.js.
 
-<p>Este é um desafio para testar seus conhecimentos em Back-end;</p>
-<p>O objetivo é avaliar a sua forma de estruturação e autonomia em decisões para construir algo escalável utilizando um framework moderno.</p>
-<p>Você está livre para usar uma das seguintes tecnologias para desenvolver o back-end da solução deste tech challenge: Node.js ou C# .NET Core ou PHP Laravel ou RubyOnRails ou Go Lang ou Python FastAPI ou Kotlin SpringBoot ou Java ou Rust.</p>
+- **Histórico:** primeiro commit em 28/08/2021. Versão original de 2021, preservada para consulta.
+- **Dependências:** Express 4, body-parser 1, Axios 0.21, jsonwebtoken 8, node-schedule 2 e sqlite3 5. As versões resolvidas estão no `package-lock.json`.
+- **Banco de exemplo:** `db/database.db`, mantido sem alteração. Utilize uma cópia local para experimentos com escritas.
+- **Licença:** a declaração ISC do `package.json` foi preservada.
 
-## Dependencias
+## Executar localmente
 
-```
-node ^14.2.1
-axios: ^0.21.1,
-body-parser: ^1.19.0,
-express: ^4.17.1,
-jsonwebtoken: ^8.5.1,
-node-schedule: ^2.0.0,
-sqlite3: ^5.0.2
+```sh
+npm ci
+node serve.js
 ```
 
-## Case
+Use a porta informada no console. As dependências são da época do desafio e o projeto não declara uma versão mínima do Node.js. A execução não foi validada nesta revisão e não é recomendada em produção sem revisão de dependências e autenticação.
 
-<p>A empresa Pharma Inc, está trabalhando em um projeto em colaboração com sua base de clientes para facilitar a gestão e visualização da informação dos seus pacientes de maneira simples e objetiva em um Dashboard onde podem listar, filtrar e expandir os dados disponíveis.</p>
-<p>O seu objetivo nesse projeto, é trabalhar no desenvolvimento da REST API da empresa Pharma Inc seguindo os requisitos propostos neste desafio.</p>
+## Rotas de usuários
 
-## Recursos
+| Método | Caminho | Operação |
+| --- | --- | --- |
+| GET | `/users` | Listar registros |
+| GET | `/users/:userId` | Consultar um registro |
+| PUT | `/users/:userId` | Atualizar um registro |
+| DELETE | `/users/:userId` | Excluir um registro |
 
-- Desenvolver REST API importando os dados do projeto: https://randomuser.me/documentation
+As rotas usam o middleware de autenticação do projeto. Configure apenas credenciais próprias em um ambiente local de teste; nas instruções, use um placeholder como `<SEU_TOKEN_DE_TESTE>`. Não versione tokens ou chaves.
 
-- Trabalhar em um FORK deste repositório em seu usuário ou utilizar um repositório em seu github pessoal (não esqueça de colocar no readme a referência a este challenge)
-
-## Token
-
-```
-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE1MTYyMzkwMjJ9.IcI0eeQTHYtWR91CEGLHIdXxnvVscvyziG11wcDR-24
-```
-
-### Modelo de Dados:
-
-- Para a definição do modelo, consultar o arquivo users.json que foi exportado do Random Users.
-- imported_t: campo do tipo Date com a dia e hora que foi importado;
-- status: campo do tipo Enum com os possíveis valores draft, trash e published;
-
-### Sistema do CRON
-
-<p>Para prosseguir com o desafio, precisaremos criar na API um sistema de atualização que vai importar os dados para a Base de Dados com a versão mais recente do Random User uma vez ao día. Adicionar aos arquivos de configuração o melhor horário para executar a importação.</p>
-<p>A lista de arquivos do Random User, pode ser encontrada em:</p>
-
-```
-https://randomuser.me/api
-```
-
-<p>Escolher o formato que seja mais cômodo para importar todos os dados para a Base de Dados, o Random User tem os seguintes formatos:</p>
-
-- JSON (default)
-- PrettyJSON or pretty
-- CSV
-- YAML
-- XML
-
-<p>Ter em conta que:</p>
-
-<p>Todos os produtos deverão ter os campos personalizados imported_t e status.
-Importar os dados de maneira paginada para não sobrecargar a API do Random Users. Por exemplo, de 100 em usuários.</p>
-<p>Limitar a importação a somente 2000 usuarios;</p>
-
-### A REST API
-
-<p>Na REST API teremos um CRUD com os seguintes endpoints:</p>
-
-- GET /: Retornar uma mensagem "REST Back-end Challenge 20201209 Running"
-- PUT /users/:userId: Será responsável por receber atualizações dso dados
-- DELETE /users/:userId: Remover o user da base
-- GET /users/:userId: Obter a informação somente de um user da base de dados
-- GET /users: Listar todos os usuários da base de dados
-
-### Extras
-
-- Diferencial 1 Escrever Unit Test para os endpoints da REST API
-- Diferencial 2 Executar o projeto usando Docker
-- Diferencial 3 Escrever um esquema de segurança utilizando API KEY nos endpoints. Ref: https://learning.postman.com/docs/sending-requests/authorization/#api-key
-- Diferencial 4 Descrever a documentação da API utilizando o conceito de Open API 3.0;
-
-## Readme do Repositório
-
-- Deve conter o título do projeto
-- Uma descrição sobre o projeto em frase
-- Deve conter uma lista com linguagem, framework e/ou tecnologias usadas como instalar e usar o projeto (instruções)
-- Não esqueça o .gitignore
-- Se está usando github pessoal, referencie que é um challenge by coodesh
-
-## Finalização e Instruções para a Apresentação
-
-<p>Avisar sobre a finalização e enviar para correção.</p>
-
-- Confira se respondeu o Scorecard Back-End;
-- Verique se o Readme está bom e faça o commit final em seu repositório;
-- Acesse: https://coodesh.com/review-challenge;
-- Coloque seu nome completo;
-- Coloque seu e-mail;
-- Adicione o repositório com a sua solução;
-- Confira a vaga desejada;
-
-## Biografia
-
-```
-https://www.sohamkamani.com/javascript/enums/
-```
+O script `npm test` é um marcador e ainda não executa testes automatizados.
